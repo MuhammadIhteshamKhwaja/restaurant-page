@@ -1,0 +1,253 @@
+:root{
+    --header-height: 5rem;
+    --border-size : 1px;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto Condensed", sans-serif;
+    background-color: #ECE5DD;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+html::-webkit-scrollbar ,
+body::-webkit-scrollbar{
+    display: none;
+}
+html{
+    margin: 0;
+    padding: 0;
+}
+
+
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: var(--header-height);
+    border-bottom: var(--border-size) solid rgba(124, 124, 124, 0.473);
+}
+
+.header>button{
+    background-color: transparent;
+    border: none;
+    color: rgb(124, 124, 124);
+    font-size: medium;
+    font-family: "Roboto Condensed", sans-serif;
+    font-weight: 700;
+}
+.header>button:hover{
+    color: rgb(0, 132, 255);
+}
+
+.content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    
+}
+
+.items-content{
+    display: grid;
+    grid-template-columns: repeat(4 ,1fr);
+    gap: 2rem;
+    padding: 5rem;
+}
+
+.item-card{
+    width: 15rem;
+    height: 24rem;
+    overflow: hidden;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.1s ease-in-out;
+    background-color: #F7F4EF;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+}
+.item-card:hover{
+    transform: scale(1.05);
+}
+
+.item-image-wrapper{
+    width: 100%;
+    height: 14rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+.item-image{
+    width: 100%;
+    height: 100%;
+    transition: all 0.3s ease-in-out;
+}
+
+.item-card:hover .item-image{
+    transform: scale(1.2);
+}
+
+.item-title{
+    margin-top: 2rem;
+    font-weight: bolder;
+    font-size: larger;
+}
+
+.item-details{
+    color: gray;
+}
+
+.item-price{
+    color: rgb(0, 105, 145);
+    font-weight: bold;
+    font-style: italic;
+    transition: all 0.3s ease-in-out;
+    
+}
+
+.home-content{
+    display: flex;
+    flex-direction: row;
+    
+    height: calc(100vh - var(--header-height) - var(--border-size));
+    padding: 0 5rem;
+}
+
+.home-left{
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    flex-direction: column;
+}
+
+.home-right{
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    overflow: hidden;
+}
+
+
+.burger-logo{
+    width: 28rem;
+    height: auto;
+    transition: all 0.5s ease-in-out;
+}
+.burger-logo:hover{
+    transform: scale(1.05) ;
+    
+}
+
+
+
+.home-heading{
+    color: #003F8C;
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 0;
+}
+
+.heading-details{
+    color: #005A5A;
+    font-style: italic;
+    font-size: 1.5rem;
+}
+
+.contact-content{
+    height:calc(100vh - var(--header-height) - var(--border-size));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+
+}
+
+.contact-card{
+    background-color:#F7F4EF;
+    padding: 4rem 3rem;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.2);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: all 0.2s ease-in-out;
+
+}
+.contact-card:hover{
+    transform: scale(1.05);
+}
+
+.contact-name{
+    color: #167e69 ;
+    font-size: 1.5rem;
+
+}
+
+.contact-detail{
+    color: #4A665A;
+}
+
+.contact-punchline{
+    color: #1A5E63;
+}
+
+
+@media screen and (max-width:480px) {
+    .content{
+        flex-direction: row;
+        
+        
+    }
+
+    .home-content{
+        display: flex;
+        gap: 4rem;
+        align-items: center;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 0 2rem;
+    }
+
+    .burger-logo{
+        width: 12rem;
+    }
+
+    .home-left{
+        width: 100%;
+        height: auto;
+    }
+
+    .home-heading{
+        margin-top: 5rem;
+        font-size: 2.5rem;
+        overflow-wrap: break-word;
+    }
+    .heading-details{
+        font-size: 1.5rem;
+    }
+
+    .home-right{
+        display: flex;
+        width: 100%;
+        height: auto;
+    }
+
+    .items-content{
+        grid-template-columns: repeat(1 , 1fr);
+    }
+    .contact-content{
+        flex-direction: column;
+        gap: 1rem;
+        height: auto;
+        padding: 2rem 0;
+    }
+}
